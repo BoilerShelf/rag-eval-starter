@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-eval-starter"
+version = "0.1.0"
+description = "A small test harness for RAG endpoints: questions, expected sources and forbidden claims in one file, and a runner that reports pass rates."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "pydantic-settings",
+    "httpx",
+    "pyyaml",
+]
+
+[project.scripts]
+rag-eval = "rag_eval.__main__:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools]
+packages = ["rag_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+# Long strings in the sample data and tests are left to the formatter.
+ignore = ["E501"]

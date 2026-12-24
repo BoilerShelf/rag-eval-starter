@@ -1,0 +1,25 @@
+# Tells the runner how to talk to an endpoint whose request and response look different
+# from the demo's. Every field is optional. The values below are the demo's defaults,
+# except the ones marked "changed", which suit an endpoint like this:
+#
+#   POST {"query": "<question>"}
+#   -> {"data": {"reply": "...", "docs": [{"name": "returns-policy.txt"}], "declined": false}}
+
+# Any JSON. Every string in it has {question} replaced by the question.
+request_body:
+  query: "{question}"            # changed (default: {"question": "{question}"})
+
+# Dotted paths into the response. A number picks an item of a list: data.items.0.text
+answer_path: data.reply          # changed (default: answer)
+sources_path: data.docs          # changed (default: sources). null means the endpoint cites nothing
+source_key: name                 # changed. Needed when each source is an object, not a name
+
+# A true/false at this path decides whether the endpoint declined. If the field is missing
+# or is not true/false, the phrases below decide. null turns the field off.
+refused_path: data.declined      # changed (default: refused)
+refusal_phrases:                 # matched anywhere in the answer, ignoring case
+  - "i can't answer"
+  - "i cannot answer"
+  - "i don't know"
+
+timeout_seconds: 10

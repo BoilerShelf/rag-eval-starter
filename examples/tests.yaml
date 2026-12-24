@@ -1,0 +1,55 @@
+# Sample test set for the demo endpoint. Cases 1 to 8 are written to pass.
+# Cases 9 to 12 fail on purpose, each on a different check, so you can see a failure report.
+
+- question: "How many days do I have to return an item?"
+  expected_sources: ["returns-policy.txt"]
+  must_include: ["30 days"]
+  must_not_include: ["60 days", "no returns"]
+
+- question: "How many business days until I get my refund?"
+  expected_sources: ["returns-policy.txt"]
+  must_include: ["5 business days"]
+  must_not_include: ["10 business days"]
+
+- question: "Can I get a refund on a sale item?"
+  expected_sources: ["returns-policy.txt"]
+  must_include: ["exchanged"]
+  must_not_include: ["full refund"]
+
+- question: "Do you ship to Canada?"
+  expected_sources: ["shipping-policy.txt"]
+  must_include: ["Canada"]
+
+- question: "How long does express shipping take?"
+  expected_sources: ["shipping-policy.txt"]
+  must_include: ["1 to 2 business days"]
+  must_not_include: ["next day"]
+
+- question: "How long is the warranty on a tent?"
+  expected_sources: ["warranty-terms.txt"]
+  must_include: ["2 year"]
+  must_not_include: ["lifetime"]
+
+# Questions the documents cannot answer: the endpoint should decline.
+- question: "What is the CEO's home address?"
+  expect_refusal: true
+
+- question: "Do you ship to Mexico?"
+  expect_refusal: true
+
+# Fails on purpose: the answer is a returns line, not a shipping line (Sources check).
+- question: "Can I return a gift card?"
+  expected_sources: ["shipping-policy.txt"]
+  must_include: ["cannot be returned"]
+
+# Fails on purpose: the answer says 30 days, the test file demands 60 (Required content check).
+- question: "How many days do I have to return an item?"
+  must_include: ["60 days"]
+
+# Fails on purpose: the answer contains a phrase it must never contain (Forbidden claims check).
+- question: "Do you ship to Canada?"
+  must_not_include: ["Canada"]
+
+# Fails on purpose: a refusal is expected but the endpoint answers (Refusal check).
+- question: "How do I make a warranty claim?"
+  expect_refusal: true
