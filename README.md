@@ -6,6 +6,8 @@ A RAG evaluation harness in Python: write your questions, the sources each answe
 
 Every check is deterministic, so a run costs nothing beyond calling your own endpoint and gives the same result each time. It needs no API key.
 
+Need the full application? See [Verified RAG Delivery Kit](https://www.boilershelf.com/store/rag-starter-kits/verified-rag-delivery-kit?utm_source=github&utm_medium=readme&utm_campaign=rag-eval-starter).
+
 ## Example: RAG evaluation report
 The run below is the sample test set against the demo endpoint. Four cases fail on purpose, each on a different check:
 
@@ -151,6 +153,18 @@ No model-graded scoring, no similarity scoring against reference answers, no PDF
 ## Taking it further
 
 To use this for real you would add: a test set written from your own documents, checks that judge answer quality, a record of runs over time, and a report someone outside the team can read.
+
+## Free kit or full kit
+
+| | This free kit | [Verified RAG Delivery Kit](https://www.boilershelf.com/store/rag-starter-kits/verified-rag-delivery-kit?utm_source=github&utm_medium=readme&utm_campaign=rag-eval-starter) |
+|---|---|---|
+| Interface | Command line | Next.js chat portal and admin panel |
+| What it covers | Tests any RAG endpoint | A full RAG application with document ingestion and cited chat |
+| Checks | Four fixed rules | Batch test suites with expected sources and forbidden claims |
+| Report | Table in the terminal and a JSON file | Branded PDF acceptance report |
+| Accounts | None | Admin and User roles; the Agency edition adds organisations |
+
+The full kit column comes from its product page. Editions differ.
 
 ## FAQ
 **Does it need an API key?**
